@@ -64,13 +64,11 @@ module display (
     genvar i;
     generate
         for (i = 0; i < binnumber; i = i + 1) begin : bar
-        if (i ==0)
-          assign binedge[i] = ((x >= (i) * binwidth+15) && (x <= (i + 1) * binwidth));   // assign each bin's edges
-        else begin
+
             assign binedge[i] = ((x >= (i) * binwidth+5) && (x <= (i + 1) * binwidth));   // assign each bin's edges
             assign bin_h[i] = ((y >= axis_y - heights[i*6+: 6]*5) && (y <= axis_y)); //read heights data for 6 bits then jump to the next 6 bit
             assign   bin[i] = binedge[i] & bin_h[i];
-        end
+
         end
     endgenerate
 
