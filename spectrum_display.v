@@ -45,8 +45,8 @@ module display (
 
     // ---- 10 bin edges and the horizontal line ----
     wire [binnumber-1:0] binedge;
-    reg  [binnumber-1:0] bin_h;
-    reg   [binnumber-1:0] bin;
+    wire [binnumber-1:0] bin_h;
+    wire   [binnumber-1:0] bin;
 
 
     reg [179:0] heights_data = 180'd0;
@@ -58,11 +58,6 @@ module display (
         if (x == 10'd0 && y == height)       // frame just finished
             heights <= heights_data;           // take the newest data
 
-
-    reg [59:0] heights_1 = {6'd10, 6'd10, 6'd10,6'd10,6'd30, 6'd50, 6'd60, 6'd20,6'd10,6'd60};
-    reg [59:0]  heights_2 = {6'd10, 6'd10, 6'd10,6'd10,6'd30, 6'd63, 6'd60, 6'd20,6'd10,6'd60};
-    reg [59:0]  heights_3 = {6'd63, 6'd10, 6'd10,6'd10,6'd30, 6'd50, 6'd60, 6'd20,6'd10,6'd63};
-    //wire [179:0] heights= {heights_1, heights_2, heights_3};
 
 
     //draw bars
